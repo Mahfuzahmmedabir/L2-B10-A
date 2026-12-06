@@ -28,3 +28,8 @@ const formatCoordinate = (coord: coordirnate ): string =>{
 
 }
 
+
+function concatenateArrays<T>(...arrays: T[][]): T[] {
+    return arrays.flat();
+}
+
