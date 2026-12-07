@@ -4,7 +4,6 @@ const  multiplyValue =(value:number, multiplier: number | number = 2): number =>
 }
 
 
-
 const processInput = (value: string| number| boolean): string | number => {
 
     if(typeof value === "string"){
@@ -34,20 +33,55 @@ function concatenateArrays<T>(...arrays: T[][]): T[] {
 }
 
 
+
 interface Course {
     title: string,
     students: number,
     isPublished: boolean,
 }
-const courses: Course[]  = [
-  { title: "TypeScript Mastery", students: 120, isPublished: true },
-  { title: "Draft Course", students: 200, isPublished: false },
-  { title: "Basic HTML", students: 45, isPublished: true },
-  { title: "Next.js Pro", students: 85, isPublished: true }
-];
 function getPopularCourses(courses: Course[], minStudents: number ): Course[] {
     return courses.filter((course) =>{
         return course.isPublished === true && course.students >= minStudents;
     })   
 }
- getPopularCourses(courses,80)
+
+
+
+
+class Employee{
+   protected name: string;
+   private baseSalary: number;
+
+   constructor(name: string, baseSalary: number){
+    this.name = name;
+    this.baseSalary = baseSalary;
+   }
+
+   getDetails(): string {
+    return `Employee: ${this.name}, Base Salary: ${this.baseSalary}`
+   }
+}
+class Manager extends Employee{
+    private department: string;
+
+    constructor(name:string, baseSalary: number, department:string){
+        super(name, baseSalary)
+        this.department = department
+    }
+    getRoleInfo(): string{
+        return `Manager of ${this.department}: ${this.name}`
+    }
+}
+
+
+function validateAgeAsync(age: number):Promise<string>{
+    return new Promise((resolve, reject) => {
+        if(age >= 18){
+            setTimeout(() =>{
+                resolve("Access Granted")
+            },3000)
+        }else{
+            reject(new Error("Access Denied: Must be 18 or older"))
+        }
+    });
+}
