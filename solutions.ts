@@ -2,8 +2,6 @@
 const  multiplyValue =(value:number, multiplier: number | number = 2): number =>{
     return value * multiplier;
 }
-
-
 const processInput = (value: string| number| boolean): string | number => {
 
     if(typeof value === "string"){
@@ -85,3 +83,6 @@ function validateAgeAsync(age: number):Promise<string>{
         }
     });
 }
+
+
+
